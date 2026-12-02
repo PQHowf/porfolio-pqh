@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const t = value => window.portfolioI18n?.t(value) || value;
   /* ==========================================================================
      1. THEME SETTING
      ========================================================================== */
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!screenFrame || screenFrame.querySelector('.unmute-badge')) return;
     const badge = document.createElement('div');
     badge.className = 'unmute-badge';
-    badge.innerHTML = '<span class="unmute-badge-icon">🔊</span> Nhấp để bật tiếng';
+    badge.innerHTML = `<span class="unmute-badge-icon">🔊</span> ${t('Nhấp để bật tiếng')}`;
     screenFrame.appendChild(badge);
   }
 
@@ -424,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     slideContainer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setSlide(currentSlide);
-    showToast('Đang ở chế độ Slide Canva. Dùng phím mũi tên ← → để chuyển trang');
+    showToast(t('Đang ở chế độ Slide Canva. Dùng phím mũi tên ← → để chuyển trang'));
   }
 
   function closeSlideMode() {
@@ -459,6 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation
   window.addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.language-switch')) return;
     // If video modal is open, Esc closes modal
     if (videoModal && videoModal.classList.contains('open')) {
       if (e.key === 'Escape') closeVideoModal();
@@ -489,9 +491,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const textToCopy = btn.getAttribute('data-copy');
       if (textToCopy) {
         navigator.clipboard.writeText(textToCopy).then(() => {
-          showToast(`Đã sao chép: ${textToCopy}`);
+          showToast(`${window.portfolioI18n?.language === 'en' ? 'Copied' : 'Đã sao chép'}: ${textToCopy}`);
         }).catch(() => {
-          showToast('Sao chép thất bại, vui lòng chọn thủ công.');
+          showToast(t('Sao chép thất bại, vui lòng chọn thủ công.'));
         });
       }
     });
@@ -521,8 +523,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('form-name')?.value || 'bạn';
-      showToast(`Cảm ơn ${name}! Tin nhắn đã được gửi thành công.`);
+      const isEnglish = window.portfolioI18n?.language === 'en';
+      const name = document.getElementById('form-name')?.value || (isEnglish ? 'there' : 'bạn');
+      showToast(isEnglish ? `Thank you, ${name}! Your message was sent.` : `Cảm ơn ${name}! Tin nhắn đã được gửi thành công.`);
       contactForm.reset();
     });
   }

@@ -245,6 +245,85 @@ img, video {
   gap: 0.75rem;
 }
 
+/* Sliding motion inspired by Lucian UX/UI Prompt #447 · MIT License (c) 2026 Seokwoooo. */
+.language-switch {
+  display: inline-grid;
+  grid-template-columns: 28px 28px;
+  grid-template-rows: 28px;
+  align-content: center;
+  place-items: center;
+  gap: 10px;
+  position: relative;
+  width: 76px;
+  height: 38px;
+  padding: 4px;
+  border: 1px solid rgba(35, 31, 32, 0.24);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.language-switch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: transform 0.75s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.language-switch[data-active="vi"]::before {
+  transform: translate(38px, -50%) rotate(200deg);
+}
+
+.language-option {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.language-option[aria-pressed="true"] {
+  color: var(--color-text-main);
+}
+
+.language-option span {
+  display: block;
+}
+
+.language-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-switch::before,
+  .language-option {
+    transition: none;
+  }
+}
+
 .mode-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -836,7 +915,7 @@ img, video {
 
 /* Polaroid Card */
 .polaroid-wrapper {
-  perspective: 1000px;
+  position: relative;
 }
 
 .polaroid-card {
@@ -845,28 +924,6 @@ img, video {
   padding: 1.25rem 1.25rem 2rem;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
   border-radius: 4px;
-  transform: rotate(-2.2deg);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.polaroid-card:hover {
-  transform: rotate(0deg) scale(1.02);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
-}
-
-.tape-sticker-wrap {
-  position: absolute;
-  top: -24px;
-  left: 50%;
-  transform: translateX(-50%) rotate(1.2deg);
-  width: 200px;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.tape-sticker-img {
-  width: 100%;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
 }
 
 .polaroid-photo-frame {
@@ -882,11 +939,6 @@ img, video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-smooth);
-}
-
-.polaroid-card:hover .polaroid-photo {
-  transform: scale(1.04);
 }
 
 .polaroid-caption {
@@ -1948,6 +2000,19 @@ img, video {
   gap: 1.25rem;
 }
 
+.slide-header-right .language-switch {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.slide-header-right .language-option {
+  color: #a0aec0;
+}
+
+.slide-header-right .language-option[aria-pressed="true"] {
+  color: #fff;
+}
+
 .slide-counter {
   font-family: var(--font-heading);
   font-size: 0.85rem;
@@ -2171,16 +2236,6 @@ img, video {
   background: #fff;
   padding: 1rem 1rem 2rem;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
-  transform: rotate(-3deg);
-}
-
-.c-tape-img {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 160px;
-  z-index: 2;
 }
 
 .c-polaroid-frame-img {
@@ -2613,6 +2668,16 @@ img, video {
 /* ==========================================================================
    RESPONSIVE DESIGN (Media Queries)
    ========================================================================== */
+@media (max-width: 1180px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+}
+
 @media (max-width: 1080px) {
   .phone-showcase-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2666,6 +2731,19 @@ img, video {
 }
 
 @media (max-width: 768px) {
+  .slide-deck-header {
+    padding: 0 0.75rem;
+  }
+
+  .slide-deck-title .deck-badge,
+  .slide-counter {
+    display: none;
+  }
+
+  .slide-header-right {
+    gap: 0.5rem;
+  }
+
   .desktop-nav {
     display: none;
   }
@@ -2883,6 +2961,10 @@ img, video {
 }
 
 @media (max-width: 480px) {
+  .slide-deck-title .deck-name {
+    display: none;
+  }
+
   .container {
     padding: 0 1rem;
   }
